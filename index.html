@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff69b4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calculadora Rosa">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Calculadora Rosa</title>
+  <style>
+    :root { --pink:#ff69b4; --pale:#ffe4f1; --deep:#d63384; --ink:#7a1748; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom)); background:radial-gradient(circle at top,#fff7fb,var(--pale)); font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; color:var(--ink); }
+    .app { width:min(100%,390px); }
+    h1 { text-align:center; color:var(--deep); font-size:23px; margin:0 0 16px; }
+    .calculator { background:var(--pink); padding:16px; border-radius:28px; box-shadow:0 14px 35px #d6338440; }
+    .screen { min-height:82px; display:flex; align-items:center; justify-content:flex-end; overflow:hidden; padding:12px 15px; margin-bottom:14px; background:white; border-radius:16px; font-size:clamp(23px,7vw,32px); font-weight:800; white-space:nowrap; }
+    .keys { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+    button { border:0; border-radius:16px; min-height:64px; background:var(--pale); color:var(--ink); font-size:23px; font-weight:750; box-shadow:0 3px 0 #c94d91; touch-action:manipulation; }
+    button:active { transform:translateY(2px); box-shadow:0 1px 0 #c94d91; }
+    button.equal { background:var(--deep); color:white; box-shadow:0 3px 0 #9e2362; }
+    button.wide { grid-column:span 2; }
+    .tagline { text-align:center; margin:15px 0 0; color:var(--deep); font-size:13px; font-style:italic; }
+    .install-tip { text-align:center; margin:16px 8px 0; font-size:13px; line-height:1.45; color:#91416b; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>💗 CALCULADORA ROSA 💗</h1>
+    <section class="calculator" aria-label="Calculadora rosa">
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <div class="keys">
+        <button data-key="AC">AC</button><button data-key="⌫">⌫</button><button data-key="%">%</button><button data-key="÷">÷</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="×">×</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="−">−</button>
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="+">+</button>
+        <button data-key="0" class="wide">0</button><button data-key=".">.</button><button data-key="=" class="equal">=</button>
+      </div>
+    </section>
+    <p class="tagline">No calcula: ¡solo reparte glamour! 🎀</p>
+    <p class="install-tip">Para instalar: abre esta página en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</p>
+  </main>
+<script>
+(() => {
+  const screen = document.getElementById('screen');
+  const messages = ['VIVA EL ROSA', 'CLAUDIA CALVA', 'EL AVIÓN VA A DESPEGAR'];
+  let expression = '';
+  let messageIndex = 0;
+  function show(value) { screen.textContent = value; }
+  function press(key) {
+    if (key === 'AC') { expression = ''; show(''); return; }
+    if (key === '⌫') { expression = expression.slice(0, -1); show(expression); return; }
+    if (key === '=') {
+      const normalized = expression.replace(/\s/g, '');
+      if (normalized === '2+2') show('Hello World!');
+      else { show(messages[messageIndex]); messageIndex = (messageIndex + 1) % messages.length; }
+      expression = ''; return;
+    }
+    const symbols = {'÷':'/', '×':'*', '−':'-'};
+    expression += symbols[key] || key; show(expression);
+  }
+  document.querySelectorAll('button[data-key]').forEach(button => button.addEventListener('click', () => press(button.dataset.key)));
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+})();
+</script>
+</body>
+</html>
