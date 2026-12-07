@@ -1,0 +1,10 @@
+{
+  "name": "Calculadora Rosa",
+  "short_name": "Rosa",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffe4f1",
+  "theme_color": "#ff69b4",
+  "description": "La calculadora que no calcula: solo reparte glamour rosa.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
